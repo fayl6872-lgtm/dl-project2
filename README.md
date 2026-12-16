@@ -19,7 +19,7 @@ It uses 995,328 LoRA parameters on a frozen Qwen2.5-0.5B-Instruct model.
 
 Each difficulty has 100 validation questions. Test counts are reconstructed from Kaggle scores.
 The [experiment index](results/experiment_manifest.csv) lists 22 submissions and 11 controls.
-The [notebook](results.ipynb) re-scores 26 validation runs, checks the final CSV and reproduces the plots and filtering analysis on CPU without course files or model downloads. Seven controls have only log summaries. A1–A8 and A11 are included for re-scoring only.
+The [notebook](results.ipynb) re-scores 26 validation runs, checks the final CSV and reproduces the plots and filtering analysis on CPU without course files or model downloads. Seven controls have only log summaries. A2–A8 and A11 are included for re-scoring only.
 
 **Reproduction note.** The table shows the original GPU results. A12 scored 300/300 with seed 2026 and 299/300 with seeds 7 and 11. On CPU, the saved seed 2026 adapter scored 299/300 in both FP32 (missed `validation_0127`) and BF16 (`--bf16`, missed `validation_0209`). CPU inference reproduced the A9 and B8b validation scores and all three submitted CSVs byte for byte.
 
@@ -49,6 +49,13 @@ python predict.py A12 --data data/test.csv --out predictions/A12.csv
 ```
 
 ## Train from the frozen model
+
+**A1 · First experiment.** With the A prompt and a 64-token cap, the frozen model scored **2/300** (298 invalid responses). Two epochs of answer-only SFT raised this to **169/300**, and 80 GRPO steps reached **177/300**. Run the original recipe with BF16 CUDA after setting up `data/`. Use `--replay` to check the three recorded scores without Qwen or the course CSVs.
+
+```bash
+python a_columns/train_a1.py
+python a_columns/train_a1.py --replay
+```
 
 **A · [Structured worked solutions](a_columns/)**. The training code builds column operations for the supplied training rows. A12 fits rank-9 query, value and output adapters (alpha 18) for nine epochs. It uses 1,797 retained targets, with each of the 300 product-minus questions included three times. GRPO then samples four completions for each of six prompts per step.
 
