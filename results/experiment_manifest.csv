@@ -1,0 +1,34 @@
+run,seed,method,parameters,easy_100,medium_100,hard_100,validation_300,public_180,private_420,test_600,original_submission,validation_source,test_source
+A1,42,"Answer-only SFT, 80 GRPO steps",540672,100,70,7,177,103,247,350,testa_1.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+A2,42,"Model-proposed intermediate results, 40 steps",540672,100,95,82,277,161,388,549,testa_2.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+A3,42,"Place-value products, 16 steps",540672,100,99,96,295,173,414,587,testa_3.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+A4,42,"Column multiplication with complement, 8 steps",540672,100,100,99,299,177,417,594,testa_4.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+A5,42,"Explicit carries and digit pairs, 8 steps",540672,100,100,98,298,176,418,594,testa_5.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+A6,103,"Rank-8 q, v plus rank-2 embedding, 4 steps",846336,100,100,100,300,177,417,594,testa_6.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+A7,211,"Rank-8 q, v plus rank-3 embedding, 8 steps",999168,100,100,100,300,177,417,594,testa_7.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+A8,222,"Compact columns, rank-12 q, v, 8 steps",811008,100,100,100,300,177,417,594,testa_8.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+A9,271,"Carry first on the development split, 12 steps",811008,100,100,100,300,178,418,596,testa_9.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+A10,491,"Continued A9 with the full training pool, 8 steps",811008,100,100,100,300,178,417,595,testa_10.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+A11,7,Six rounds of model-written traces with GRPO,811008,99,100,97,296,174,411,585,testb_3.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+A12,2026,"Carry first, rank-9 q, v, o, 16 steps",995328,100,100,100,300,180,418,598,testb_4.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+B1,42,"Starter GRPO, 150 steps",540672,97,42,3,142,85,196,281,submission_baseline_s150.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+B4,42,"Verified model-written solutions, SFT",540672,100,99,81,280,167,388,555,submission_sft_r8qv_e2.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+B5a,42,"B4 + all difficulties, 200 steps",540672,100,98,80,278,165,388,553,submission_sftgrpo_all.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+B5b,42,"B4 + hard questions, 200 steps",540672,100,98,81,279,165,388,553,submission_sftgrpo_hard.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+B6,42,"Split multiplication, SFT",540672,100,99,87,286,175,409,584,submission_sft_split_r8qv_e2.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+B7,42,"Explicit tens factor, SFT",540672,100,99,94,293,173,408,581,submission_sft_split2_r8qv_e2.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+B8a,42,"B7 + hard questions, 200 steps",540672,100,99,93,292,178,412,590,submission_b7grpo_hard_t12_lr5e5.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+B8b,42,"B7 + filtered hard questions, 100 steps",540672,100,99,94,293,178,413,591,submission_b7grpo_unsolved_b64_t12_lr5e5.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+B9,42,SFT on B7-generated solutions,540672,100,99,90,289,175,408,583,submission_sft_self_b7_r8qv_e2.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+B9b,42,B9 training set with four additional traces,540672,100,99,93,292,176,408,584,submission_sft_self_b7_filled_r8qv_e2.csv,outputs.json.gz,Kaggle via report 2.1 Table 6
+B0,,Frozen model,0,95,42,3,140,,,,,outputs.json.gz,
+A12-sft,2026,A12 before GRPO,995328,100,100,99,299,,,,,outputs.json.gz,
+A12-s7,7,A12 with alternate seed,995328,100,100,99,299,,,,,outputs.json.gz,
+A12-s11,11,A12 with alternate seed,995328,100,100,99,299,,,,,outputs.json.gz,
+B7-s43,43,B7 with alternate seed,540672,100,99,90,289,,,,,EXPERIMENTS.md (log only),
+B11,42,"B7 data, rank 12, LR 2e-4",811008,100,100,94,294,,,,,EXPERIMENTS.md (log only),
+B11-s43,43,"B7 data, rank 12, LR 2e-4",811008,99,96,75,270,,,,,EXPERIMENTS.md (log only),
+B11b,42,"B7 data, rank 12, LR 1e-4",811008,100,99,91,290,,,,,EXPERIMENTS.md (log only),
+B11b-s43,43,"B7 data, rank 12, LR 1e-4",811008,100,100,92,292,,,,,EXPERIMENTS.md (log only),
+B13a,42,B9 with identity lines removed,540672,100,99,94,293,,,,,EXPERIMENTS.md (log only),
+B13a-s43,43,B9 with identity lines removed,540672,100,99,93,292,,,,,EXPERIMENTS.md (log only),
