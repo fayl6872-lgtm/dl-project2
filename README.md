@@ -9,13 +9,13 @@ It uses 995,328 LoRA parameters on a frozen Qwen2.5-0.5B-Instruct model.
 
 | Run | Training | Parameters | Easy | Medium | Hard | Val /300 | Public /180 | Private /420 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
+| A9 | Carry-first continuation | 811,008 | 100 | 100 | 100 | 300 | 178 | 418 |
+| A12-sft | Carry-first SFT | 995,328 | 100 | 100 | 99 | 299 | — | — |
+| **A12** | **SFT + 16 GRPO steps** | **995,328** | **100** | **100** | **100** | **300** | **180** | **418** |
 | B0 | Frozen model | 0 | 95 | 42 | 3 | 140 | — | — |
 | B1 | Starter GRPO | 540,672 | 97 | 42 | 3 | 142 | 85 | 196 |
 | B7 | Split-product SFT | 540,672 | 100 | 99 | 94 | 293 | 173 | 408 |
 | B8b | B7 + filtered GRPO | 540,672 | 100 | 99 | 94 | 293 | 178 | 413 |
-| A9 | Carry-first continuation | 811,008 | 100 | 100 | 100 | 300 | 178 | 418 |
-| A12-sft | Carry-first SFT | 995,328 | 100 | 100 | 99 | 299 | — | — |
-| **A12** | **SFT + 16 GRPO steps** | **995,328** | **100** | **100** | **100** | **300** | **180** | **418** |
 
 Each difficulty has 100 validation questions. Test counts are reconstructed from Kaggle scores.
 The [experiment index](results/experiment_manifest.csv) lists 22 submissions and 11 controls.
